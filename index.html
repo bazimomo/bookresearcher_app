@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Search</title>
+    <meta
+      name="description"
+      content="Search books by title, author, ISBN, and more using the Open Library API."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header__inner">
+        <div class="brand">
+          <div class="brand__mark" aria-hidden="true">BS</div>
+          <div class="brand__text">
+            <div class="brand__title">Book Search</div>
+            <div class="brand__sub">Powered by Open Library</div>
+          </div>
+        </div>
+
+        <a
+          class="header__link"
+          href="https://openlibrary.org/dev/docs/api/search"
+          target="_blank"
+          rel="noreferrer"
+          >API docs</a
+        >
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="container">
+        <section class="panel" aria-label="Search">
+          <form id="searchForm" class="search" autocomplete="off">
+            <label class="search__label" for="q">Search by title, author, ISBN…</label>
+            <div class="search__row">
+              <input
+                id="q"
+                name="q"
+                class="search__input"
+                placeholder="e.g. The Hobbit, Tolkien, 9780140328721"
+                type="search"
+                inputmode="search"
+                required
+              />
+              <button id="searchBtn" class="btn btn--primary" type="submit">
+                Search
+              </button>
+            </div>
+
+            <div class="search__meta">
+              <div class="search__hint">Tip: try a full title or author name for best results.</div>
+              <div class="search__actions">
+                <button id="clearBtn" class="btn btn--ghost" type="button">Clear</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <section class="results" aria-label="Results">
+          <div class="results__bar">
+            <div id="status" class="status" role="status" aria-live="polite"></div>
+            <div class="results__right">
+              <label class="select" for="maxResults">
+                <span class="select__label">Results</span>
+                <select id="maxResults" class="select__control">
+                  <option value="10">10</option>
+                  <option value="20" selected>20</option>
+                  <option value="30">30</option>
+                  <option value="40">40</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div id="grid" class="grid" aria-busy="false"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div>Built as a simple single-page app.</div>
+        <div class="footer__muted">Some books may have missing metadata.</div>
+      </div>
+    </footer>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
